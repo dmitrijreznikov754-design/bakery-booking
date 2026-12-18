@@ -1,4 +1,25 @@
+[project]
+name = "bakery-booking"
+version = "2.0.0"
+description = "Bakery/cafe booking service: legacy v1 refactored into v2"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-playwright>=0.5", "ruff>=0.6", "radon>=6"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# v1 is kept on purpose as a "before" snapshot; it is measured explicitly in scripts/metrics.sh
+extend-exclude = ["booking_legacy.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-markers = ["e2e: browser tests"]
+markers = ["e2e: browser tests (need `playwright install chromium`)"]
