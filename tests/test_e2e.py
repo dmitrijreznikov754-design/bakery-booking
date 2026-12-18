@@ -23,14 +23,14 @@ def fill_form(page: Page, **fields: str) -> None:
     page.click("button[type=submit]")
 
 
-def test_successful_booking_shows_total(page: Page, base_url: str) -> None:
-    page.goto(base_url)
+def test_successful_booking_shows_total(page: Page, server_url: str) -> None:
+    page.goto(server_url)
     fill_form(page, items="latte, croissant", promo="STUDENT")
     expect(page.locator("#result")).to_contain_text("Итого: 2790 ₸")
 
 
-def test_full_vip_room_shows_error(page: Page, base_url: str) -> None:
-    page.goto(base_url)
+def test_full_vip_room_shows_error(page: Page, server_url: str) -> None:
+    page.goto(server_url)
     fill_form(page, kind="vip", hour="19", guests="4")
     expect(page.locator("#result")).to_be_visible()
     fill_form(page, kind="vip", hour="19", guests="3")

@@ -94,7 +94,7 @@ def _free_port() -> int:
 
 
 @pytest.fixture
-def base_url(impl_name: str, tmp_path: Path) -> Iterator[str]:
+def server_url(impl_name: str, tmp_path: Path) -> Iterator[str]:
     """Start the web app of the chosen implementation on a free port."""
     port = _free_port()
     args = [part.format(port=port) for part in SERVER_COMMANDS[impl_name]]
